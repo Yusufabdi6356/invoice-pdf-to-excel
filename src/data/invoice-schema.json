@@ -1,0 +1,64 @@
+{
+  "type": "object",
+  "properties": {
+    "document_type": {
+      "type": "string",
+      "enum": ["invoice", "receipt", "other"],
+      "description": "invoice for a bill to be paid, receipt for a purchase already paid"
+    },
+    "vendor": {
+      "anyOf": [{ "type": "string" }, { "type": "null" }],
+      "description": "Name of the business that issued the document"
+    },
+    "invoice_number": {
+      "anyOf": [{ "type": "string" }, { "type": "null" }],
+      "description": "Invoice or receipt number exactly as printed"
+    },
+    "invoice_date": {
+      "anyOf": [{ "type": "string", "format": "date" }, { "type": "null" }],
+      "description": "Issue date as YYYY-MM-DD"
+    },
+    "currency": {
+      "anyOf": [{ "type": "string" }, { "type": "null" }],
+      "description": "ISO 4217 currency code, for example USD, GBP or EUR"
+    },
+    "line_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": { "type": "string" },
+          "quantity": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+          "unit_price": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+          "amount": { "anyOf": [{ "type": "number" }, { "type": "null" }] }
+        },
+        "required": ["description", "quantity", "unit_price", "amount"],
+        "additionalProperties": false
+      }
+    },
+    "subtotal": {
+      "anyOf": [{ "type": "number" }, { "type": "null" }],
+      "description": "Subtotal before tax as printed"
+    },
+    "tax": {
+      "anyOf": [{ "type": "number" }, { "type": "null" }],
+      "description": "Sum of all tax lines (VAT, GST, sales tax) as printed"
+    },
+    "total": {
+      "anyOf": [{ "type": "number" }, { "type": "null" }],
+      "description": "Total amount due or paid as printed"
+    }
+  },
+  "required": [
+    "document_type",
+    "vendor",
+    "invoice_number",
+    "invoice_date",
+    "currency",
+    "line_items",
+    "subtotal",
+    "tax",
+    "total"
+  ],
+  "additionalProperties": false
+}

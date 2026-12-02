@@ -1,0 +1,239 @@
+{
+  "description": "Precomputed extraction for the bundled sample PDFs, used by demo mode. Values are copied as printed on each PDF and come from the same source data as scripts/generate-samples.ts; they were not produced by a live model call.",
+  "documents": [
+    {
+      "fileName": "bramblewood-office-supply-BOS-10482.pdf",
+      "extraction": {
+        "document_type": "invoice",
+        "vendor": "Bramblewood Office Supply Co.",
+        "invoice_number": "BOS-10482",
+        "invoice_date": "2026-10-06",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Copy paper, letter, 10-ream case",
+            "quantity": 4,
+            "unit_price": 52,
+            "amount": 208
+          },
+          {
+            "description": "Gel pens, black, box of 12",
+            "quantity": 6,
+            "unit_price": 14.5,
+            "amount": 87
+          },
+          {
+            "description": "Archive storage boxes, pack of 10",
+            "quantity": 3,
+            "unit_price": 38.75,
+            "amount": 116.25
+          },
+          {
+            "description": "Desk organiser, steel mesh",
+            "quantity": 2,
+            "unit_price": 24.9,
+            "amount": 49.8
+          }
+        ],
+        "subtotal": 461.05,
+        "tax": 38.04,
+        "total": 499.09
+      }
+    },
+    {
+      "fileName": "kestrel-cloud-hosting-KCH-2026-0311.pdf",
+      "extraction": {
+        "document_type": "invoice",
+        "vendor": "Kestrel Cloud Hosting Ltd",
+        "invoice_number": "KCH-2026-0311",
+        "invoice_date": "2026-10-01",
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Managed VPS, 4 vCPU / 8 GB (October)",
+            "quantity": 3,
+            "unit_price": 64,
+            "amount": 192
+          },
+          {
+            "description": "Block storage, per 100 GB",
+            "quantity": 5,
+            "unit_price": 8.5,
+            "amount": 42.5
+          },
+          {
+            "description": "Daily off-site backups",
+            "quantity": 1,
+            "unit_price": 25,
+            "amount": 25
+          },
+          {
+            "description": "Priority support plan",
+            "quantity": 1,
+            "unit_price": 120,
+            "amount": 120
+          }
+        ],
+        "subtotal": 379.5,
+        "tax": 75.9,
+        "total": 455.4
+      }
+    },
+    {
+      "fileName": "larkspur-catering-LC-7781.pdf",
+      "extraction": {
+        "document_type": "invoice",
+        "vendor": "Larkspur Catering",
+        "invoice_number": "LC-7781",
+        "invoice_date": "2026-10-14",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Working lunch buffet, per guest",
+            "quantity": 40,
+            "unit_price": 32.5,
+            "amount": 1300
+          },
+          {
+            "description": "Coffee and tea service, per guest",
+            "quantity": 40,
+            "unit_price": 6,
+            "amount": 240
+          },
+          {
+            "description": "Pastry platter",
+            "quantity": 4,
+            "unit_price": 45,
+            "amount": 180
+          },
+          {
+            "description": "Event staff, hours",
+            "quantity": 4,
+            "unit_price": 65,
+            "amount": 260
+          }
+        ],
+        "subtotal": 1980,
+        "tax": 158.4,
+        "total": 2318.4
+      }
+    },
+    {
+      "fileName": "tidewater-print-sign-TPS-55120.pdf",
+      "extraction": {
+        "document_type": "invoice",
+        "vendor": "Tidewater Print & Sign",
+        "invoice_number": "TPS-55120",
+        "invoice_date": "2026-10-09",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Vinyl banner 3 x 8 ft, full colour",
+            "quantity": 2,
+            "unit_price": 89,
+            "amount": 178
+          },
+          {
+            "description": "Foam board signs 18 x 24 in",
+            "quantity": 12,
+            "unit_price": 14.25,
+            "amount": 171
+          },
+          {
+            "description": "Business cards, box of 500",
+            "quantity": 5,
+            "unit_price": 29,
+            "amount": 145
+          },
+          {
+            "description": "Tri-fold brochures, run of 1,000",
+            "quantity": 1,
+            "unit_price": 312,
+            "amount": 312
+          },
+          {
+            "description": "Design proof revisions, hours",
+            "quantity": 1.5,
+            "unit_price": 60,
+            "amount": 90
+          }
+        ],
+        "subtotal": 896,
+        "tax": 58.24,
+        "total": 954.24
+      }
+    },
+    {
+      "fileName": "fernhill-coffee-receipt-R-0093.pdf",
+      "extraction": {
+        "document_type": "receipt",
+        "vendor": "Fernhill Coffee Roasters",
+        "invoice_number": "R-0093",
+        "invoice_date": "2026-10-17",
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "Single-origin beans 1 kg",
+            "quantity": 2,
+            "unit_price": 34,
+            "amount": 68
+          },
+          {
+            "description": "House espresso blend 1 kg",
+            "quantity": 3,
+            "unit_price": 26.5,
+            "amount": 79.5
+          },
+          {
+            "description": "Paper filters, pack of 100",
+            "quantity": 4,
+            "unit_price": 3.2,
+            "amount": 12.8
+          }
+        ],
+        "subtotal": 160.3,
+        "tax": 16.03,
+        "total": 176.33
+      }
+    },
+    {
+      "fileName": "bramblewood-office-supply-BOS-10482-resent.pdf",
+      "extraction": {
+        "document_type": "invoice",
+        "vendor": "Bramblewood Office Supply Co.",
+        "invoice_number": "BOS-10482",
+        "invoice_date": "2026-10-20",
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Copy paper, letter, 10-ream case",
+            "quantity": 4,
+            "unit_price": 52,
+            "amount": 208
+          },
+          {
+            "description": "Gel pens, black, box of 12",
+            "quantity": 6,
+            "unit_price": 14.5,
+            "amount": 87
+          },
+          {
+            "description": "Archive storage boxes, pack of 10",
+            "quantity": 3,
+            "unit_price": 38.75,
+            "amount": 116.25
+          },
+          {
+            "description": "Desk organiser, steel mesh",
+            "quantity": 2,
+            "unit_price": 24.9,
+            "amount": 49.8
+          }
+        ],
+        "subtotal": 461.05,
+        "tax": 38.04,
+        "total": 499.09
+      }
+    }
+  ]
+}

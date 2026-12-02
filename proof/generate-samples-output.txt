@@ -1,0 +1,15 @@
+﻿$ npm run samples
+
+> invoice-extractor@0.1.0 samples
+> tsx scripts/generate-samples.ts
+
+wrote public/samples/bramblewood-office-supply-BOS-10482.pdf  subtotal 461.05  tax 38.04  total 499.09
+wrote public/samples/kestrel-cloud-hosting-KCH-2026-0311.pdf  subtotal 379.5  tax 75.9  total 455.4
+wrote public/samples/larkspur-catering-LC-7781.pdf  subtotal 1980  tax 158.4  total 2318.4
+wrote public/samples/tidewater-print-sign-TPS-55120.pdf  subtotal 896  tax 58.24  total 954.24
+wrote public/samples/fernhill-coffee-receipt-R-0093.pdf  subtotal 160.3  tax 16.03  total 176.33
+wrote public/samples/bramblewood-office-supply-BOS-10482-resent.pdf  subtotal 461.05  tax 38.04  total 499.09
+wrote src/data/sample-extractions.json (6 documents)
+
+SHA-256 of the 6 PDFs and sample-extractions.json before and after regeneration identical: True
+

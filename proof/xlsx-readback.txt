@@ -1,0 +1,112 @@
+﻿
+==== proof/ui-export.xlsx
+
+-- sheet "Invoices" (7 rows incl. header)
+  File | Type | Vendor | Invoice no. | Date | Currency | Subtotal | Tax | Total | Line items | Line item sum | Expected total | Status | Issues
+  bramblewood-office-supply-BOS-10482.pdf | invoice | Bramblewood Office Supply Co. | BOS-10482 | 2026-10-06 | USD | 461.05 | 38.04 | 499.09 | 4 | 461.05 | 499.09 | Needs review | 1
+  kestrel-cloud-hosting-KCH-2026-0311.pdf | invoice | Kestrel Cloud Hosting Ltd | KCH-2026-0311 | 2026-10-01 | GBP | 379.5 | 75.9 | 455.4 | 4 | 379.5 | 455.4 | Passed | 0
+  larkspur-catering-LC-7781.pdf | invoice | Larkspur Catering | LC-7781 | 2026-10-14 | USD | 1980 | 158.4 | 2318.4 | 4 | 1980 | 2138.4 | Needs review | 1
+  tidewater-print-sign-TPS-55120.pdf | invoice | Tidewater Print & Sign | TPS-55120 | 2026-10-09 | USD | 896 | 58.24 | 954.24 | 5 | 896 | 954.24 | Passed | 0
+  fernhill-coffee-receipt-R-0093.pdf | receipt | Fernhill Coffee Roasters | R-0093 | 2026-10-17 | EUR | 160.3 | 16.03 | 176.33 | 3 | 160.3 | 176.33 | Passed | 0
+  bramblewood-office-supply-BOS-10482-resent.pdf | invoice | Bramblewood Office Supply Co. | BOS-10482 | 2026-10-20 | USD | 461.05 | 38.04 | 499.09 | 4 | 461.05 | 499.09 | Needs review | 1
+
+-- sheet "Line Items" (25 rows incl. header)
+  File | Invoice no. | Vendor | Line | Description | Quantity | Unit price | Amount | Currency
+  bramblewood-office-supply-BOS-10482.pdf | BOS-10482 | Bramblewood Office Supply Co. | 1 | Copy paper, letter, 10-ream case | 4 | 52 | 208 | USD
+  bramblewood-office-supply-BOS-10482.pdf | BOS-10482 | Bramblewood Office Supply Co. | 2 | Gel pens, black, box of 12 | 6 | 14.5 | 87 | USD
+  bramblewood-office-supply-BOS-10482.pdf | BOS-10482 | Bramblewood Office Supply Co. | 3 | Archive storage boxes, pack of 10 | 3 | 38.75 | 116.25 | USD
+  bramblewood-office-supply-BOS-10482.pdf | BOS-10482 | Bramblewood Office Supply Co. | 4 | Desk organiser, steel mesh | 2 | 24.9 | 49.8 | USD
+  kestrel-cloud-hosting-KCH-2026-0311.pdf | KCH-2026-0311 | Kestrel Cloud Hosting Ltd | 1 | Managed VPS, 4 vCPU / 8 GB (October) | 3 | 64 | 192 | GBP
+  kestrel-cloud-hosting-KCH-2026-0311.pdf | KCH-2026-0311 | Kestrel Cloud Hosting Ltd | 2 | Block storage, per 100 GB | 5 | 8.5 | 42.5 | GBP
+  kestrel-cloud-hosting-KCH-2026-0311.pdf | KCH-2026-0311 | Kestrel Cloud Hosting Ltd | 3 | Daily off-site backups | 1 | 25 | 25 | GBP
+  kestrel-cloud-hosting-KCH-2026-0311.pdf | KCH-2026-0311 | Kestrel Cloud Hosting Ltd | 4 | Priority support plan | 1 | 120 | 120 | GBP
+  larkspur-catering-LC-7781.pdf | LC-7781 | Larkspur Catering | 1 | Working lunch buffet, per guest | 40 | 32.5 | 1300 | USD
+  larkspur-catering-LC-7781.pdf | LC-7781 | Larkspur Catering | 2 | Coffee and tea service, per guest | 40 | 6 | 240 | USD
+  larkspur-catering-LC-7781.pdf | LC-7781 | Larkspur Catering | 3 | Pastry platter | 4 | 45 | 180 | USD
+  larkspur-catering-LC-7781.pdf | LC-7781 | Larkspur Catering | 4 | Event staff, hours | 4 | 65 | 260 | USD
+  tidewater-print-sign-TPS-55120.pdf | TPS-55120 | Tidewater Print & Sign | 1 | Vinyl banner 3 x 8 ft, full colour | 2 | 89 | 178 | USD
+  tidewater-print-sign-TPS-55120.pdf | TPS-55120 | Tidewater Print & Sign | 2 | Foam board signs 18 x 24 in | 12 | 14.25 | 171 | USD
+  tidewater-print-sign-TPS-55120.pdf | TPS-55120 | Tidewater Print & Sign | 3 | Business cards, box of 500 | 5 | 29 | 145 | USD
+  tidewater-print-sign-TPS-55120.pdf | TPS-55120 | Tidewater Print & Sign | 4 | Tri-fold brochures, run of 1,000 | 1 | 312 | 312 | USD
+  tidewater-print-sign-TPS-55120.pdf | TPS-55120 | Tidewater Print & Sign | 5 | Design proof revisions, hours | 1.5 | 60 | 90 | USD
+  fernhill-coffee-receipt-R-0093.pdf | R-0093 | Fernhill Coffee Roasters | 1 | Single-origin beans 1 kg | 2 | 34 | 68 | EUR
+  fernhill-coffee-receipt-R-0093.pdf | R-0093 | Fernhill Coffee Roasters | 2 | House espresso blend 1 kg | 3 | 26.5 | 79.5 | EUR
+  fernhill-coffee-receipt-R-0093.pdf | R-0093 | Fernhill Coffee Roasters | 3 | Paper filters, pack of 100 | 4 | 3.2 | 12.8 | EUR
+  bramblewood-office-supply-BOS-10482-resent.pdf | BOS-10482 | Bramblewood Office Supply Co. | 1 | Copy paper, letter, 10-ream case | 4 | 52 | 208 | USD
+  bramblewood-office-supply-BOS-10482-resent.pdf | BOS-10482 | Bramblewood Office Supply Co. | 2 | Gel pens, black, box of 12 | 6 | 14.5 | 87 | USD
+  bramblewood-office-supply-BOS-10482-resent.pdf | BOS-10482 | Bramblewood Office Supply Co. | 3 | Archive storage boxes, pack of 10 | 3 | 38.75 | 116.25 | USD
+  bramblewood-office-supply-BOS-10482-resent.pdf | BOS-10482 | Bramblewood Office Supply Co. | 4 | Desk organiser, steel mesh | 2 | 24.9 | 49.8 | USD
+
+-- sheet "Issues" (4 rows incl. header)
+  File | Invoice no. | Severity | Check | Code | Field | Message | Expected | Actual
+  bramblewood-office-supply-BOS-10482.pdf | BOS-10482 | error | Duplicate invoice number | DUPLICATE_INVOICE_NUMBER | invoice_number | Invoice number BOS-10482 also appears in bramblewood-office-supply-BOS-10482-resent.pdf. |  | BOS-10482
+  larkspur-catering-LC-7781.pdf | LC-7781 | error | Subtotal + tax ≠ total | TOTAL_MISMATCH | total | Subtotal plus tax is 2,138.40, but the total says 2,318.40 (off by 180.00). | 2138.4 | 2318.4
+  bramblewood-office-supply-BOS-10482-resent.pdf | BOS-10482 | error | Duplicate invoice number | DUPLICATE_INVOICE_NUMBER | invoice_number | Invoice number BOS-10482 also appears in bramblewood-office-supply-BOS-10482.pdf. |  | BOS-10482
+
+Checks:
+  PASS  sheets are Invoices, Line Items, Issues
+  PASS  Invoices has 6 document rows (got 6)
+  PASS  3 Needs review and 3 Passed (got Needs review, Passed, Needs review, Passed, Passed, Needs review)
+  PASS  Larkspur total 2318.4, expected 2138.4, date 2026-10-14 (got 2318.4, 2138.4, 2026-10-14)
+  PASS  Line Items has 24 lines (got 24)
+  PASS  Issues are 2 duplicates + 1 total mismatch (got DUPLICATE_INVOICE_NUMBER, DUPLICATE_INVOICE_NUMBER, TOTAL_MISMATCH)
+  PASS  total mismatch row has expected 2138.4 and actual 2318.4
+  PASS  Total column uses number format #,##0.00 (got #,##0.00)
+  PASS  amounts are stored as numbers, not text
+
+==== proof/cli-demo.xlsx
+
+-- sheet "Invoices" (7 rows incl. header)
+  File | Type | Vendor | Invoice no. | Date | Currency | Subtotal | Tax | Total | Line items | Line item sum | Expected total | Status | Issues
+  bramblewood-office-supply-BOS-10482-resent.pdf | invoice | Bramblewood Office Supply Co. | BOS-10482 | 2026-10-20 | USD | 461.05 | 38.04 | 499.09 | 4 | 461.05 | 499.09 | Needs review | 1
+  bramblewood-office-supply-BOS-10482.pdf | invoice | Bramblewood Office Supply Co. | BOS-10482 | 2026-10-06 | USD | 461.05 | 38.04 | 499.09 | 4 | 461.05 | 499.09 | Needs review | 1
+  fernhill-coffee-receipt-R-0093.pdf | receipt | Fernhill Coffee Roasters | R-0093 | 2026-10-17 | EUR | 160.3 | 16.03 | 176.33 | 3 | 160.3 | 176.33 | Passed | 0
+  kestrel-cloud-hosting-KCH-2026-0311.pdf | invoice | Kestrel Cloud Hosting Ltd | KCH-2026-0311 | 2026-10-01 | GBP | 379.5 | 75.9 | 455.4 | 4 | 379.5 | 455.4 | Passed | 0
+  larkspur-catering-LC-7781.pdf | invoice | Larkspur Catering | LC-7781 | 2026-10-14 | USD | 1980 | 158.4 | 2318.4 | 4 | 1980 | 2138.4 | Needs review | 1
+  tidewater-print-sign-TPS-55120.pdf | invoice | Tidewater Print & Sign | TPS-55120 | 2026-10-09 | USD | 896 | 58.24 | 954.24 | 5 | 896 | 954.24 | Passed | 0
+
+-- sheet "Line Items" (25 rows incl. header)
+  File | Invoice no. | Vendor | Line | Description | Quantity | Unit price | Amount | Currency
+  bramblewood-office-supply-BOS-10482-resent.pdf | BOS-10482 | Bramblewood Office Supply Co. | 1 | Copy paper, letter, 10-ream case | 4 | 52 | 208 | USD
+  bramblewood-office-supply-BOS-10482-resent.pdf | BOS-10482 | Bramblewood Office Supply Co. | 2 | Gel pens, black, box of 12 | 6 | 14.5 | 87 | USD
+  bramblewood-office-supply-BOS-10482-resent.pdf | BOS-10482 | Bramblewood Office Supply Co. | 3 | Archive storage boxes, pack of 10 | 3 | 38.75 | 116.25 | USD
+  bramblewood-office-supply-BOS-10482-resent.pdf | BOS-10482 | Bramblewood Office Supply Co. | 4 | Desk organiser, steel mesh | 2 | 24.9 | 49.8 | USD
+  bramblewood-office-supply-BOS-10482.pdf | BOS-10482 | Bramblewood Office Supply Co. | 1 | Copy paper, letter, 10-ream case | 4 | 52 | 208 | USD
+  bramblewood-office-supply-BOS-10482.pdf | BOS-10482 | Bramblewood Office Supply Co. | 2 | Gel pens, black, box of 12 | 6 | 14.5 | 87 | USD
+  bramblewood-office-supply-BOS-10482.pdf | BOS-10482 | Bramblewood Office Supply Co. | 3 | Archive storage boxes, pack of 10 | 3 | 38.75 | 116.25 | USD
+  bramblewood-office-supply-BOS-10482.pdf | BOS-10482 | Bramblewood Office Supply Co. | 4 | Desk organiser, steel mesh | 2 | 24.9 | 49.8 | USD
+  fernhill-coffee-receipt-R-0093.pdf | R-0093 | Fernhill Coffee Roasters | 1 | Single-origin beans 1 kg | 2 | 34 | 68 | EUR
+  fernhill-coffee-receipt-R-0093.pdf | R-0093 | Fernhill Coffee Roasters | 2 | House espresso blend 1 kg | 3 | 26.5 | 79.5 | EUR
+  fernhill-coffee-receipt-R-0093.pdf | R-0093 | Fernhill Coffee Roasters | 3 | Paper filters, pack of 100 | 4 | 3.2 | 12.8 | EUR
+  kestrel-cloud-hosting-KCH-2026-0311.pdf | KCH-2026-0311 | Kestrel Cloud Hosting Ltd | 1 | Managed VPS, 4 vCPU / 8 GB (October) | 3 | 64 | 192 | GBP
+  kestrel-cloud-hosting-KCH-2026-0311.pdf | KCH-2026-0311 | Kestrel Cloud Hosting Ltd | 2 | Block storage, per 100 GB | 5 | 8.5 | 42.5 | GBP
+  kestrel-cloud-hosting-KCH-2026-0311.pdf | KCH-2026-0311 | Kestrel Cloud Hosting Ltd | 3 | Daily off-site backups | 1 | 25 | 25 | GBP
+  kestrel-cloud-hosting-KCH-2026-0311.pdf | KCH-2026-0311 | Kestrel Cloud Hosting Ltd | 4 | Priority support plan | 1 | 120 | 120 | GBP
+  larkspur-catering-LC-7781.pdf | LC-7781 | Larkspur Catering | 1 | Working lunch buffet, per guest | 40 | 32.5 | 1300 | USD
+  larkspur-catering-LC-7781.pdf | LC-7781 | Larkspur Catering | 2 | Coffee and tea service, per guest | 40 | 6 | 240 | USD
+  larkspur-catering-LC-7781.pdf | LC-7781 | Larkspur Catering | 3 | Pastry platter | 4 | 45 | 180 | USD
+  larkspur-catering-LC-7781.pdf | LC-7781 | Larkspur Catering | 4 | Event staff, hours | 4 | 65 | 260 | USD
+  tidewater-print-sign-TPS-55120.pdf | TPS-55120 | Tidewater Print & Sign | 1 | Vinyl banner 3 x 8 ft, full colour | 2 | 89 | 178 | USD
+  tidewater-print-sign-TPS-55120.pdf | TPS-55120 | Tidewater Print & Sign | 2 | Foam board signs 18 x 24 in | 12 | 14.25 | 171 | USD
+  tidewater-print-sign-TPS-55120.pdf | TPS-55120 | Tidewater Print & Sign | 3 | Business cards, box of 500 | 5 | 29 | 145 | USD
+  tidewater-print-sign-TPS-55120.pdf | TPS-55120 | Tidewater Print & Sign | 4 | Tri-fold brochures, run of 1,000 | 1 | 312 | 312 | USD
+  tidewater-print-sign-TPS-55120.pdf | TPS-55120 | Tidewater Print & Sign | 5 | Design proof revisions, hours | 1.5 | 60 | 90 | USD
+
+-- sheet "Issues" (4 rows incl. header)
+  File | Invoice no. | Severity | Check | Code | Field | Message | Expected | Actual
+  bramblewood-office-supply-BOS-10482-resent.pdf | BOS-10482 | error | Duplicate invoice number | DUPLICATE_INVOICE_NUMBER | invoice_number | Invoice number BOS-10482 also appears in bramblewood-office-supply-BOS-10482.pdf. |  | BOS-10482
+  bramblewood-office-supply-BOS-10482.pdf | BOS-10482 | error | Duplicate invoice number | DUPLICATE_INVOICE_NUMBER | invoice_number | Invoice number BOS-10482 also appears in bramblewood-office-supply-BOS-10482-resent.pdf. |  | BOS-10482
+  larkspur-catering-LC-7781.pdf | LC-7781 | error | Subtotal + tax ≠ total | TOTAL_MISMATCH | total | Subtotal plus tax is 2,138.40, but the total says 2,318.40 (off by 180.00). | 2138.4 | 2318.4
+
+Checks:
+  PASS  sheets are Invoices, Line Items, Issues
+  PASS  Invoices has 6 document rows (got 6)
+  PASS  3 Needs review and 3 Passed (got Needs review, Needs review, Passed, Passed, Needs review, Passed)
+  PASS  Larkspur total 2318.4, expected 2138.4, date 2026-10-14 (got 2318.4, 2138.4, 2026-10-14)
+  PASS  Line Items has 24 lines (got 24)
+  PASS  Issues are 2 duplicates + 1 total mismatch (got DUPLICATE_INVOICE_NUMBER, DUPLICATE_INVOICE_NUMBER, TOTAL_MISMATCH)
+  PASS  total mismatch row has expected 2138.4 and actual 2318.4
+  PASS  Total column uses number format #,##0.00 (got #,##0.00)
+  PASS  amounts are stored as numbers, not text
+
+All checks passed.

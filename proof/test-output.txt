@@ -1,0 +1,11 @@
+$ npm test
+
+ RUN  v5.1.2 C:/Users/Yusuf Abdi/Desktop/Projects/Upwork-Agentic/portfolio/invoice-extractor
+
+
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+   Start at  12:42:50
+   Duration  5.33s (import 69%, tests 22%, transform 9%, worker 1%)
+
+(exit 0)

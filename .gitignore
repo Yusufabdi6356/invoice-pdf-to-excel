@@ -1,0 +1,20 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.local
+.venv/
+__pycache__/
+*.pyc
+# CLI output when run from the repo root
+invoices.xlsx
+
+.vercel
+
+# local notes
+PORTFOLIO.md
+AGENTS.md
+CLAUDE.md
+.vercelignore

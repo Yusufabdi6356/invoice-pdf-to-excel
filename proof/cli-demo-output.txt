@@ -1,0 +1,22 @@
+$ python cli/extract.py public/samples --demo --out proof/cli-demo.xlsx
+  read  bramblewood-office-supply-BOS-10482-resent.pdf
+  read  bramblewood-office-supply-BOS-10482.pdf
+  read  fernhill-coffee-receipt-R-0093.pdf
+  read  kestrel-cloud-hosting-KCH-2026-0311.pdf
+  read  larkspur-catering-LC-7781.pdf
+  read  tidewater-print-sign-TPS-55120.pdf
+  Needs review  BOS-10482       Bramblewood Office Supply Co.
+      error: Invoice number BOS-10482 also appears in bramblewood-office-supply-BOS-10482.pdf.
+  Needs review  BOS-10482       Bramblewood Office Supply Co.
+      error: Invoice number BOS-10482 also appears in bramblewood-office-supply-BOS-10482-resent.pdf.
+  Passed        R-0093          Fernhill Coffee Roasters
+  Passed        KCH-2026-0311   Kestrel Cloud Hosting Ltd
+  Needs review  LC-7781         Larkspur Catering
+      error: Subtotal plus tax is 2,138.40, but the total says 2,318.40 (off by 180.00).
+  Passed        TPS-55120       Tidewater Print & Sign
+6 documents, 3 need review, 3 issues. Wrote proof/cli-demo.xlsx
+(exit 0)
+
+$ python cli/extract.py public/samples --out proof/should-not-exist.xlsx   # no API key set
+ANTHROPIC_API_KEY is not set. Set it for live extraction, or pass --demo.
+(exit 2; file written: no)
