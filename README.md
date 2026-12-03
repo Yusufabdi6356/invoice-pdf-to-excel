@@ -1,5 +1,9 @@
 # Invoice Extractor
 
+**Live demo:** https://invoice-extractor-lake-delta.vercel.app (demo mode, made-up data)
+
+![Results table with a wrong total and a duplicate invoice number flagged](proof/desktop-03-sample-results.png)
+
 > **Design direction.** Schibsted Grotesk for headings, Public Sans for body text, tabular figures for every amount.
 > Cool paper (#f3f5f7), ledger green (#1d5c4e) for actions, and one highlighter yellow (#f6d23d) used only to mark a wrong number.
 > Radius: 6px on controls, 10px on panels, round on status pills. Spacing on Tailwind's 4px scale.
