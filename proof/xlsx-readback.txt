@@ -1,4 +1,4 @@
-﻿
+
 ==== proof/ui-export.xlsx
 
 -- sheet "Invoices" (7 rows incl. header)

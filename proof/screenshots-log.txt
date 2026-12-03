@@ -1,11 +1,13 @@
 saved proof/desktop-01-landing.png
 saved proof/desktop-02-landing-full.png
-desktop summary: 3 of 6 documents need review. 3 issues found.
-desktop statuses: Needs review | Passed | Needs review | Passed | Passed | Needs review
-desktop highlighted cells: BOS-10482 | 2,318.40 | BOS-10482
+desktop horizontal overflow px (landing): 0
+desktop "How it works" link: #how top at 80 px, url #how
+desktop summary: 6 documents read · 3 need a look · 3 issues found
+desktop statuses (flagged first): Duplicate | Total off | Duplicate | Passed | Passed | Passed
+desktop flagged cells: BOS-10482 | 2,318.40 USD | 2,318.40 | BOS-10482
 saved proof/desktop-03-sample-results.png
 saved proof/desktop-04-row-details.png
-download suggested name: invoices-2026-12-02.xlsx
+download suggested name: invoices-2026-12-03.xlsx
 saved proof/ui-export.xlsx (downloaded through the Download .xlsx button)
 desktop upload notice: Live extraction needs an API key This server is running in demo mode, so uploaded PDFs are not read. Set ANTHROPIC_API_KEY on the server to turn on live extraction, or run the six sample invoices to see the full check and export. kestrel-cloud-hosting-KCH-2026-0311.pdf Try sample invoices
 saved proof/desktop-05-upload-demo-message.png
@@ -18,8 +20,10 @@ saved proof/mobile-02-menu-open.png
 mobile menu closed after link: true
 saved proof/mobile-03-extract-section.png
 saved proof/mobile-04-sample-results.png
+mobile card order: error, error, error, passed, passed, passed
 saved proof/mobile-05-card-line-items.png
 mobile horizontal overflow px (results): 0
 saved proof/mobile-06-upload-demo-message.png
 saved proof/mobile-07-full-with-results.png
+mobile horizontal overflow px (end): 0
 mobile console errors: Failed to load resource: the server responded with a status of 503 (Service Unavailable) [http://localhost:3101/api/extract]

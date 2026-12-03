@@ -1,24 +1,21 @@
-$ npm run typecheck
-(exit 0)
-
-$ npm run build
+tsc --noEmit exit 0
 
 > invoice-extractor@0.1.0 build
 > next build
 
 ▲ Next.js 16.4.6 (Turbopack)
-✓ Running next.config.ts took 178ms
+✓ Running next.config.ts took 84ms
 
   Creating an optimized production build ...
-✓ Compiled successfully in 2.6s
+✓ Compiled successfully in 889ms
   Running TypeScript ...
-  Finished TypeScript in 9.2s ...
+  Finished TypeScript in 5.9s ...
   Collecting page data using 7 workers ...
   Generating static pages using 7 workers (0/5) ...
   Generating static pages using 7 workers (1/5) 
   Generating static pages using 7 workers (2/5) 
   Generating static pages using 7 workers (3/5) 
-✓ Generating static pages using 7 workers (5/5) in 7.4s
+✓ Generating static pages using 7 workers (5/5) in 2.9s
   Finalizing page optimization ...
 
 Route (app)
@@ -32,4 +29,3 @@ Route (app)
 ○  (Static)   prerendered as static content
 ƒ  (Dynamic)  server-rendered on demand
 
-(exit 0)

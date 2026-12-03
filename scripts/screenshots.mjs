@@ -39,19 +39,27 @@ try {
     page.on("pageerror", (e) => errors.push(String(e)));
 
     await page.goto(base, { waitUntil: "networkidle" });
-    await page.waitForTimeout(1400); // let the highlighter stroke finish
+    await page.waitForTimeout(1400); // let the hero entrance finish
     await shot(page, "desktop-01-landing.png");
     await shot(page, "desktop-02-landing-full.png", { fullPage: true });
 
-    await page.locator("aside").getByRole("button", { name: "Try sample invoices" }).click();
+    note(`desktop horizontal overflow px (landing): ${await overflow(page)}`);
+    // Secondary hero link jumps to the steps section.
+    await page.locator("main section").first().getByRole("link", { name: "How it works" }).click();
+    await page.waitForTimeout(900);
+    note(`desktop "How it works" link: #how top at ${Math.round(await page.locator("#how").evaluate((e) => e.getBoundingClientRect().top))} px, url ${new URL(page.url()).hash}`);
+    await page.evaluate(() => window.scrollTo(0, 0));
+
+    // The hero button runs the sample batch through the same code path as the tool's own button.
+    await page.locator("main section").first().getByRole("button", { name: /Run \d+ sample invoices/ }).click();
     const main = page.locator("#results table").first();
     await main.waitFor();
     await page.waitForTimeout(500);
-    note(`desktop summary: ${await page.locator("#results-title + p").innerText()}`);
-    const statuses = await main.locator(":scope > tbody > tr:not([id]) > td:nth-child(2)").allInnerTexts();
-    note(`desktop statuses: ${statuses.filter(Boolean).join(" | ")}`);
-    const marked = await main.locator(".marker").allInnerTexts();
-    note(`desktop highlighted cells: ${marked.join(" | ")}`);
+    note(`desktop summary: ${(await page.locator("#results-title + p").innerText()).replace(/\s+/g, " ")}`);
+    const statuses = await main.locator("td[data-status]").allInnerTexts();
+    note(`desktop statuses (flagged first): ${statuses.join(" | ")}`);
+    const marked = await main.locator(".flag").allInnerTexts();
+    note(`desktop flagged cells: ${marked.join(" | ")}`);
     await page.locator("#results").screenshot({ path: join(proof, "desktop-03-sample-results.png") });
     note("saved proof/desktop-03-sample-results.png");
 
@@ -73,7 +81,9 @@ try {
     await page.locator('input[type="file"]').setInputFiles(samplePdf);
     const notice = page.getByRole("status").filter({ hasText: "Live extraction needs an API key" });
     await notice.waitFor({ timeout: 15000 });
+    await page.waitForTimeout(500); // let the notice finish fading in
     note(`desktop upload notice: ${(await notice.innerText()).replace(/\s+/g, " ")}`);
+    await page.locator("#extract").scrollIntoViewIfNeeded();
     await page.locator("#extract").screenshot({ path: join(proof, "desktop-05-upload-demo-message.png") });
     note("saved proof/desktop-05-upload-demo-message.png");
 
@@ -105,7 +115,7 @@ try {
     await page.locator("#mobile-menu").waitFor();
     await page.waitForTimeout(500); // let the menu finish its entrance
     await shot(page, "mobile-02-menu-open.png");
-    await page.locator("#mobile-menu").getByRole("link", { name: "Extract" }).click();
+    await page.locator("#mobile-menu").getByRole("link", { name: "Upload" }).click();
     await page.waitForTimeout(800);
     note(`mobile menu closed after link: ${(await page.locator("#mobile-menu").count()) === 0}`);
     await shot(page, "mobile-03-extract-section.png");
@@ -114,17 +124,21 @@ try {
     await page.locator("[data-card]").first().waitFor();
     await page.waitForTimeout(600);
     await shot(page, "mobile-04-sample-results.png");
+    const cardOrder = await page.locator("[data-card]").evaluateAll((els) => els.map((e) => e.getAttribute("data-status")));
+    note(`mobile card order: ${cardOrder.join(", ")}`);
     // The Larkspur card (wrong total) opens with its line items shown.
-    await page.locator("[data-card]").nth(2).screenshot({ path: join(proof, "mobile-05-card-line-items.png") });
+    await page.locator("[data-card]").filter({ hasText: "Larkspur" }).screenshot({ path: join(proof, "mobile-05-card-line-items.png") });
     note("saved proof/mobile-05-card-line-items.png");
     note(`mobile horizontal overflow px (results): ${await overflow(page)}`);
 
     await page.locator('input[type="file"]').setInputFiles(samplePdf);
     const notice = page.getByRole("status").filter({ hasText: "Live extraction needs an API key" });
     await notice.waitFor({ timeout: 15000 });
+    await page.waitForTimeout(500); // let the notice finish fading in
     await notice.scrollIntoViewIfNeeded();
     await shot(page, "mobile-06-upload-demo-message.png");
     await shot(page, "mobile-07-full-with-results.png", { fullPage: true });
+    note(`mobile horizontal overflow px (end): ${await overflow(page)}`);
     note(`mobile console errors: ${errors.length ? errors.join(" || ") : "none"}`);
     await ctx.close();
   }

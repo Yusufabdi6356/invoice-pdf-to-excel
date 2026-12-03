@@ -1,86 +1,88 @@
 @import "tailwindcss";
 
 /*
-  Direction: an accounts-payable desk. Cool paper, ledger-green ink, and one
-  highlighter yellow that is only ever used to mark a number that is wrong.
+  Direction: a night-shift ledger. Near-black panels, one lime accent for every
+  action, coral only for numbers that are wrong, blue for fields that were read,
+  green for checks that passed. Every number is set in a monospace face.
 */
 @theme {
   --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-body-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-paper: #f3f5f7;
-  --color-surface: #ffffff;
-  --color-ink: #15212b;
-  --color-muted: #55626d;
-  --color-line: #d8dee3;
-  --color-line-strong: #b9c3cb;
+  --color-night: #0d1015;
+  --color-band: #10141a;
+  --color-well: #12161c;
+  --color-panel: #151a21;
+  --color-ink: #e8ecf1;
+  --color-soft: #a9b2bd;
+  /* The quietest text colour allowed: 6.2:1 on night, 5.7:1 on panels. */
+  --color-muted: #8a94a0;
+  --color-line: #252c35;
+  --color-line-strong: #2c333d;
+  --color-rule: #1f252d;
 
-  --color-brand: #1d5c4e;
-  --color-brand-dark: #154539;
-  --color-brand-soft: #e3efeb;
+  --color-lime: #c6f432;
+  --color-lime-ink: #0d1015;
+  --color-lime-hover: #d6ff5c;
+  --color-lime-edge: #39421c;
+  --color-lime-wash: #161b0c;
 
-  --color-marker: #f6d23d;
+  --color-coral: #ff8c6b;
+  --color-coral-strong: #ff5d3a;
+  --color-coral-row: #1d1411;
+  --color-coral-card: #1a1310;
+  --color-coral-edge: #5a2c1e;
+  --color-coral-cell: #2a1712;
 
-  --color-ok: #1d6b45;
-  --color-ok-soft: #e1f2e8;
-  --color-warn: #7d5200;
-  --color-warn-soft: #fcf1cf;
-  --color-bad: #a3302a;
-  --color-bad-soft: #fbe5e2;
+  --color-read: #4fb3ff;
+  --color-pass: #9be37a;
+  --color-warn: #ffc857;
 
-  --radius-control: 6px;
-  --radius-panel: 10px;
+  --color-paper: #f7f6f2;
+  --color-paper-ink: #1d232b;
+  --color-paper-soft: #5d6570;
+  --color-paper-rule: #d9d6cc;
+  --color-paper-flag: #ffe3da;
+
+  --radius-control: 12px;
+  --radius-panel: 16px;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
   }
   body {
-    background: var(--color-paper);
+    background: var(--color-night);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.55;
   }
   :focus-visible {
-    outline: 2px solid var(--color-brand);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
   }
   ::selection {
-    background: var(--color-marker);
-    color: var(--color-ink);
+    background: var(--color-lime);
+    color: var(--color-lime-ink);
   }
 }
 
-/* A highlighter stroke behind a number. Slightly skewed so it reads as hand-drawn. */
-.marker {
-  background-image: linear-gradient(
-    100deg,
-    transparent 0.2em,
-    color-mix(in srgb, var(--color-marker) 85%, transparent) 0.35em,
-    var(--color-marker) 92%,
-    transparent 98%
-  );
-  background-repeat: no-repeat;
-  background-size: 100% 70%;
-  background-position: 0 70%;
-  padding-inline: 0.15em;
+/* A value that failed a check. */
+.flag {
+  color: var(--color-coral);
+  font-weight: 600;
 }
 
 .num {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes draw-marker {
-  from {
-    background-size: 0% 70%;
-  }
-  to {
-    background-size: 100% 70%;
-  }
-}
 @keyframes rise {
   from {
     opacity: 0;
@@ -91,13 +93,50 @@
     transform: none;
   }
 }
+/* The paper keeps its tilt through the `rotate` property; this only adds to it while it settles. */
+@keyframes settle-paper {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes settle-sheet {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .marker-draw {
-    animation: draw-marker 700ms cubic-bezier(0.3, 0.7, 0.2, 1) 500ms both;
-  }
   .rise {
     animation: rise 320ms ease-out both;
+  }
+  .hero-paper {
+    animation: settle-paper 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 100ms both;
+  }
+  .hero-sheet {
+    animation: settle-sheet 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 250ms both;
+  }
+  .hero-tag {
+    animation: pop 320ms cubic-bezier(0.3, 1.4, 0.5, 1) 900ms both;
   }
 }
 
