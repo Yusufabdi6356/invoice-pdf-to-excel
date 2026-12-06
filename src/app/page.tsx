@@ -70,6 +70,12 @@ export default function Home() {
             </div>
           </div>
 
+          {/* Phones get the same scene, scaled down, so the mismatch is still the first thing you see. */}
+          <div className="h-[300px] overflow-hidden pt-4 sm:hidden" aria-hidden="true">
+            <div className="w-[172%] origin-top-left scale-[0.58]">
+              <HeroVisual />
+            </div>
+          </div>
           <div className="hidden pt-4 sm:block lg:pt-0">
             <HeroVisual />
           </div>

@@ -9,7 +9,7 @@ export default function OgImage() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "#0d1015", color: "#f3f5f7", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 34, fontWeight: 700 }}>
-          <div style={{ width: 56, height: 56, borderRadius: 14, background: "#c5ff3d", display: "flex", alignItems: "center", justifyContent: "center", color: "#0d1015", fontSize: 36 }}>✓</div>
+          <div style={{ width: 56, height: 56, borderRadius: 14, background: "#c5ff3d", display: "flex", alignItems: "center", justifyContent: "center", color: "#0d1015", fontSize: 36 }}><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0d1015" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l4 4L19 7" /></svg></div>
           Invoice Checker
         </div>
         <div style={{ marginTop: 40, fontSize: 76, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2 }}>Stop retyping invoices.</div>

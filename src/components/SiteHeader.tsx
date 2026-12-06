@@ -55,7 +55,7 @@ export function SiteHeader({ live }: { live: boolean }) {
 
         <nav aria-label="Main" className="hidden items-center gap-6 text-sm md:flex">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center text-soft transition-colors hover:text-ink">
+            <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center rounded-md px-1 text-soft transition-colors hover:text-ink">
               {l.label}
             </a>
           ))}

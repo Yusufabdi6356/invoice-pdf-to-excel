@@ -370,6 +370,7 @@ export function Extractor({ live }: { live: boolean }) {
                 ref={inputRef}
                 id={inputId}
                 type="file"
+                aria-label="Choose PDF invoices"
                 accept="application/pdf,.pdf"
                 multiple
                 className="sr-only"
@@ -421,15 +422,18 @@ export function Extractor({ live }: { live: boolean }) {
               compare it with the extracted values.
             </p>
             <ul className="mt-4 divide-y divide-line border-y border-line">
-              {SAMPLE_FILES.map((s) => (
+              {SAMPLE_FILES.map((s, i) => (
                 <li key={s.fileName}>
-                  <a href={s.href} target="_blank" rel="noopener" className="group flex min-h-11 items-center gap-3 py-2 text-sm">
+                  <a href={s.href} target="_blank" rel="noopener" className="group flex min-h-11 items-center gap-3 rounded-md py-2 text-sm transition-transform duration-200 hover:translate-x-1">
                     <FileText size={16} className="shrink-0 text-muted" aria-hidden="true" />
                     <span className="min-w-0 flex-1 truncate">
                       <span className="font-medium group-hover:underline">{s.vendor}</span>{" "}
                       <span className="num text-xs text-muted">{s.number}</span>
+                      {SAMPLE_FILES.findIndex((x) => x.number && x.number === s.number) < i && (
+                        <span className="num ml-2 rounded-full border border-coral-edge px-1.5 py-px text-[10px] text-coral">resent duplicate</span>
+                      )}
                     </span>
-                    <ExternalLink size={14} className="shrink-0 text-muted" aria-label="opens in a new tab" />
+                    <ExternalLink size={14} className="shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime" aria-label="opens in a new tab" />
                   </a>
                 </li>
               ))}
