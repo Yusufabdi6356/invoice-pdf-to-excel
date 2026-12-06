@@ -26,6 +26,7 @@ export function HeroVisual() {
     >
       {/* Paper invoice */}
       <div className="hero-paper absolute top-0 left-0 w-[66%] rotate-[-2.5deg] rounded-[10px] bg-paper px-[22px] pt-[22px] pb-[26px] text-paper-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
+        <span className="hero-scan pointer-events-none absolute inset-x-0 h-[3px] bg-read shadow-[0_0_18px_4px_rgba(122,200,255,0.55)]" aria-hidden="true" />
         <div className="flex items-start justify-between gap-3">
           <div className={read}>
             <p className="text-[15px] leading-tight font-bold">Larkspur Catering</p>
@@ -76,7 +77,7 @@ export function HeroVisual() {
             <div
               key={r.vendor}
               className={`grid grid-cols-[1.6fr_1fr_1fr] gap-2 px-3.5 py-[9px] ${i < ROWS.length - 1 ? "border-b border-[#222831]" : ""} ${
-                r.bad ? "bg-coral-cell" : ""
+                r.bad ? "hero-flag bg-coral-cell" : ""
               }`}
             >
               <span className="truncate">{r.vendor}</span>
@@ -88,7 +89,7 @@ export function HeroVisual() {
           ))}
         </div>
       </div>
-      <span className="hero-tag num absolute right-[4%] bottom-[150px] rounded-md bg-coral-strong px-2 py-[3px] text-[11px] font-semibold text-night">
+      <span className="hero-tag hero-tag-late num absolute right-[4%] bottom-[150px] rounded-md bg-coral-strong px-2 py-[3px] text-[11px] font-semibold text-night">
         off by 180.00
       </span>
     </figure>

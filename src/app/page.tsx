@@ -39,7 +39,7 @@ export default function Home() {
     <div id="top">
       <SiteHeader live={live} />
 
-      <main>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
         {/* Hero */}
         <section className="mx-auto grid max-w-[1240px] items-center gap-16 px-[18px] pt-[26px] pb-[30px] md:px-8 md:pt-14 md:pb-[72px] lg:grid-cols-2">
           <div>
