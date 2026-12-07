@@ -15,21 +15,34 @@ const STEPS = [
     Icon: Upload,
     color: "text-lime",
     title: "1. Drop your PDFs",
+    example: "larkspur-LC-7781.pdf",
     body: "Invoices or receipts, one file or a whole month's batch.",
   },
   {
     Icon: ScanLine,
     color: "text-read",
     title: "2. Fields are read",
+    example: "LC-7781 · 2026-10-14 · USD",
     body: "Vendor, number, date, currency, each line item, tax and total.",
   },
   {
     Icon: TriangleAlert,
     color: "text-coral",
     title: "3. Mistakes are flagged",
+    example: "2,138.40 ≠ 2,318.40",
     body: "Lines that don't add up, wrong totals, missing fields and duplicates.",
   },
 ];
+
+// One failing line per check, so each rule is shown as well as described.
+const EXAMPLES: Record<string, string> = {
+  MISSING_FIELD: "invoice number: (blank)",
+  LINES_SUBTOTAL_MISMATCH: "lines 1,980.00 · subtotal 2,160.00",
+  TOTAL_MISMATCH: "1,980.00 + 158.40 ≠ 2,318.40",
+  DUPLICATE_INVOICE_NUMBER: "BOS-10482 in two files",
+  LINE_AMOUNT_MISMATCH: "4 × 45.00 printed as 190.00",
+  INVALID_DATE: "2026-02-30",
+};
 
 export default function Home() {
   const live = liveModeEnabled();
@@ -105,11 +118,12 @@ export default function Home() {
             Three steps, nothing to set up
           </h2>
           <ol className="mt-8 grid gap-4 md:grid-cols-3">
-            {STEPS.map(({ Icon, color, title, body }) => (
+            {STEPS.map(({ Icon, color, title, body, example }) => (
               <li key={title} className="rounded-[var(--radius-panel)] border border-line bg-panel p-[26px]">
                 <Icon size={28} strokeWidth={1.8} className={color} aria-hidden="true" />
                 <h3 className="mt-[18px] mb-2 text-[19px] font-semibold">{title}</h3>
                 <p className="text-[15px] leading-[1.55] text-soft">{body}</p>
+                <p className={`num mt-5 border-t border-dashed border-line-strong pt-3 text-xs ${color}`}>{example}</p>
               </li>
             ))}
           </ol>
@@ -141,6 +155,7 @@ export default function Home() {
                     </span>
                   </dt>
                   <dd className="mt-1 text-sm text-soft">{c.detail}</dd>
+                  <dd className="num mt-1.5 text-xs text-coral">e.g. {EXAMPLES[c.code]}</dd>
                 </div>
               ))}
             </dl>

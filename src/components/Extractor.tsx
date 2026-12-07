@@ -192,6 +192,9 @@ const primaryBtn =
 const ghostBtn =
   "inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] border border-line-strong font-medium text-ink transition-colors hover:border-lime hover:text-lime disabled:opacity-60";
 
+// Real findings for the bundled samples, shown before anything is run.
+const SAMPLE_FINDINGS = validateBatch(SAMPLE_RECORDS).checks.filter((c) => c.status !== "passed");
+
 export function Extractor({ live }: { live: boolean }) {
   const [records, setRecords] = useState<InvoiceRecord[]>([]);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -336,7 +339,7 @@ export function Extractor({ live }: { live: boolean }) {
     <>
       <section id="extract" className="mx-auto max-w-[1240px] scroll-mt-20 px-[18px] py-10 md:px-8">
         <div className="grid gap-8 rounded-[20px] border border-line bg-well p-5 md:grid-cols-12 md:p-8">
-          <div className="md:col-span-7">
+          <div className="min-w-0 md:col-span-7">
             <h2 className="font-display text-[26px] font-extrabold tracking-[-0.02em] md:text-[32px]">Add invoices</h2>
             <p className="mt-2 max-w-[36rem] text-soft">
               PDF invoices and receipts, one or many at once, up to 4 MB each.
@@ -415,7 +418,7 @@ export function Extractor({ live }: { live: boolean }) {
             </div>
           </div>
 
-          <aside className="md:col-span-5 md:border-l md:border-line md:pl-8">
+          <aside className="min-w-0 md:col-span-5 md:border-l md:border-line md:pl-8">
             <h3 className="font-display text-lg font-extrabold">Sample batch</h3>
             <p className="mt-1 text-sm text-soft">
               Six PDFs from fictional vendors in three currencies. Two have problems planted in them. Open any file to
@@ -511,11 +514,18 @@ export function Extractor({ live }: { live: boolean }) {
         </div>
 
         {!hasResults ? (
-          <div className="rounded-[var(--radius-panel)] border border-dashed border-line-strong px-6 py-10 text-center">
-            <p className="font-semibold">No documents yet</p>
-            <p className="mx-auto mt-1 max-w-sm text-sm text-soft">
-              Run the sample batch to see a passing invoice, a wrong total and a resent duplicate side by side.
-            </p>
+          <div className="rounded-[var(--radius-panel)] border border-dashed border-line-strong p-5 md:p-6">
+            <p className="font-semibold">Preview: what the checks find in the sample batch</p>
+            <ul className="mt-4 divide-y divide-line border-y border-line" aria-label="Example findings">
+              {SAMPLE_FINDINGS.map((c) => (
+                <li key={c.record.id} className="grid gap-1 py-3 text-sm md:grid-cols-[14rem_1fr] md:gap-4">
+                  <span className="font-medium">
+                    {c.record.data.vendor} <span className="num text-xs text-muted">{c.record.data.invoice_number}</span>
+                  </span>
+                  <span className="text-coral">{c.issues[0].message}</span>
+                </li>
+              ))}
+            </ul>
             <button type="button" onClick={runSamples} className={`${primaryBtn} mt-5 min-h-12 px-5`}>
               Try sample invoices
             </button>
